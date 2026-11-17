@@ -24,7 +24,7 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 ### 2026-11-17 · lab-03 · URL shortener
 
-- **Alat:** ChatGPT i Cursor
+- **Alat:** ChatGPT
 - **Za što:** koristio sam AI za objašnjenje Git grananja, rada s FastAPI-jem, PostgreSQL-om i Redisom te pomoć pri implementaciji URL shortener aplikacije, testova i CI konfiguracije
 - **Što je predložio:** strukturu aplikacije s odvojenim modulima za bazu i Redis, implementaciju endpointa za skraćivanje URL-ova, preusmjeravanje, statistiku i provjeru dostupnosti servisa te automatizirane testove
 - **Što sam provjerio / ispravio:** lokalno sam pokrenuo `make test` (12 uspješnih, 2 preskočena testa) i `make lint` (sve provjere prošle). Provjerena je i komunikacija s PostgreSQL-om i Redisom, uključujući HTTP 200 i 503 odgovore na `/health` endpointu
