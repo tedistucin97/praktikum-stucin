@@ -22,6 +22,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
+### 2026-11-17 · lab-04 · Dockerfile
+
+- **Alat:** ChatGPT
+- **Za što:** multi-stage Dockerfile za postojeći FastAPI, non-root korisnik, HEALTHCHECK i povezivanje kontejnera s postojećim PostgreSQL-om i Redisom
+- **Što je predložio:** `python:3.12-slim` u dvije faze, ovisnosti u `/install`, korisnik `app` s UID 10001 i healthcheck preko `urllib` na `/health`
+- **Što sam provjerio / ispravio:** image je 257 MB, `whoami` vraća `app`, a `praktikum-lab04-api` je `healthy`. `/health` je 200 uz bazu i Redis, a 503 kad Redis nije dostupan i tada kontejner postane `unhealthy`. `make test` i `make lint` prolaze. Poslovna logika aplikacije nije mijenjana
+- **Što sam naučio:** kontejner ima vlastiti localhost, pa se PostgreSQL i Redis unutar Docker mreže zovu imenom kontejnera, a ne `localhost` i host portom
+
 ### 2026-11-17 · lab-03 · URL shortener
 
 - **Alat:** ChatGPT
