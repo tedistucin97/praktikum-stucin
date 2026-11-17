@@ -19,6 +19,7 @@ test:            ## Pokreni testove
 	python -m pytest -q
 
 run:             ## Pokreni API lokalno bez Dockera (http://localhost:8000)
+	set -a; if [ -f .env ]; then . ./.env; fi; set +a; \
 	cd app && uvicorn main:app --reload --host 0.0.0.0 --port 8000
 
 cluster-up:      ## Podigni lokalni kind cluster

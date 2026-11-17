@@ -6,8 +6,11 @@ target-version = "py312"
 select = ["E", "F", "I"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["main"]
+known-first-party = ["cache", "config", "db", "main"]
 
 [tool.pytest.ini_options]
 pythonpath = ["app"]
 testpaths = ["app/tests"]
+markers = [
+    "integration: needs local PostgreSQL and Redis (RUN_INTEGRATION=1)",
+]
