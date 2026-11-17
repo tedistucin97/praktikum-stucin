@@ -24,11 +24,12 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 ### 2026-11-17 · lab-03 · URL shortener
 
-- **Alat:** Cursor
-- **Za što:** zamjena placeholder API-ja URL shortenerom s FastAPI-jem, PostgreSQL-om i Redisom, plus testovi, CI i dokumentacija za lab-03
-- **Što je predložio:** module `config.py`, `db.py` i `cache.py`, endpointi `/shorten`, `/{short_code}`, `/stats/{short_code}` i `/health`, te mockane pytest provjere da unit testovi ne trebaju lokalne servise
-- **Što sam provjerio / ispravio:** `make test` (12 prošlo, 2 integracijska preskočena) i `make lint` prolaze. Integracijski testovi protiv lokalnog PostgreSQL-a i Redisa prolaze. Uživo `/health` vraća 200 kad oba servisa rade, a 503 kad je baza ili Redis nedostupan. Skraćivanje, HTTP 302 i brojač posjeta rade. Prva ručna provjera redirecta izgledala je kao 404 jer klijent slijedi preusmjeravanje do odredišta; API ipak vraća 302
-- **Što sam naučio:** PostgreSQL drži trajni broj posjeta, a Redis cache i `INCR` samo ubrzavaju čitanje. Ako se brojač vodi isključivo u Redisu, restart ga briše, zato `/stats` čita bazu
+- **Alat:** ChatGPT i Cursor
+- **Za što:** koristio sam AI za objašnjenje Git grananja, rada s FastAPI-jem, PostgreSQL-om i Redisom te pomoć pri implementaciji URL shortener aplikacije, testova i CI konfiguracije.
+- **Što je predložio:** strukturu aplikacije s odvojenim modulima za bazu i Redis, implementaciju endpointa za skraćivanje URL-ova, preusmjeravanje, statistiku i provjeru dostupnosti servisa te automatizirane testove.
+- **Što sam provjerio / ispravio:** lokalno sam pokrenuo `make test` (12 uspješnih, 2 preskočena testa) i `make lint` (sve provjere prošle). Provjerena je i komunikacija s PostgreSQL-om i Redisom, uključujući HTTP 200 i 503 odgovore na `/health` endpointu.
+- **Što sam naučio:** naučio sam kako FastAPI komunicira s PostgreSQL bazom i Redis cacheom, razliku između trajne pohrane i privremenog cachea te kako se testovi automatski izvršavaju kroz CI.
+
 
 ### 2026-11-04 · lab-02 · Bash automatizacija i provjera diska
 
