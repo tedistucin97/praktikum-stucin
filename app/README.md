@@ -215,3 +215,70 @@ RUN_INTEGRATION=1 python -m pytest -q app/tests/test_integration.py
 - Preusmjeravanje je HTTP 302, a ne 301, da preglednik ne zapamti odredište i time zaobiđe brojač.
 - Cache URL-a ističe nakon jednog sata. Brojač u Redisu nema TTL.
 - Ovo nije zaštita od zlonamjernih URL-ova: API sprema adresu i klijenta preusmjerava na nju.
+
+## Lab 04 – Dockerfile
+
+Docker image je zapakirana aplikacija: Python, produkcijske ovisnosti i kod API-ja. Isti image pokreće se jednako na svakom računalu koje ima Docker.
+
+`app/Dockerfile` ima dvije faze. Builder (`python:3.12-slim`) instalira ovisnosti iz `requirements.txt` u `/install`. `requirements.txt` se kopira prije koda, pa Docker ponovno koristi taj sloj kad se mijenja samo aplikacija. Runtime faza je novi `python:3.12-slim` i iz buildera preuzima samo instalirane pakete, zatim kod. pytest i ruff ne ulaze u image. `.dockerignore` izostavlja `.env`, virtualno okruženje, testove i cache.
+
+`python:3.12-slim` je službeni Python bez kompajlera i suvišnih alata, pa je image manji od pune `python` slike i ostaje ispod 300 MB.
+
+Proces u kontejneru radi kao korisnik `app` (UID 10001). Ako netko probije API, nema root ovlasti nad datotečnim sustavom kontejnera.
+
+HEALTHCHECK zove `http://127.0.0.1:8000/health` preko `urllib`. HTTP 200 znači `healthy`. HTTP 503 ili nedostupan API znači neuspjeh provjere, pa nakon nekoliko pokušaja kontejner postane `unhealthy`. Provjera ne gleda samo je li proces živ: `/health` stvarno zove PostgreSQL i Redis.
+
+Build i veličina, iz korijena repozitorija:
+
+```bash
+docker build -t praktikum-shortener:lab04 app/
+docker images praktikum-shortener
+docker history praktikum-shortener:lab04
+```
+
+Korisnik unutar imagea:
+
+```bash
+docker run --rm praktikum-shortener:lab04 whoami
+docker run --rm praktikum-shortener:lab04 id
+```
+
+Očekivano: `app` i `uid=10001(app)`.
+
+Kontejner ima vlastiti `localhost`, pa ne vidi PostgreSQL na `127.0.0.1:5434` ni Redis na `127.0.0.1:6380`. API, baza i Redis dijele mrežu `praktikum-lab04` i zovu se imenom kontejnera. Postojeći kontejneri ostaju i na svojoj staroj mreži; `docker network connect` samo dodaje novu.
+
+```bash
+docker start praktikum-postgres praktikum-redis
+docker network create praktikum-lab04
+docker network connect praktikum-lab04 praktikum-postgres
+docker network connect praktikum-lab04 praktikum-redis
+```
+
+`.env` ostaje izvan imagea. Vrijednosti za host i port iz `.env` vrijede za pokretanje na računalu (`localhost` i portovi `5434` / `6380`). U kontejneru se prepisuju:
+
+```bash
+docker run -d --name praktikum-lab04-api \
+  --network praktikum-lab04 \
+  -p 127.0.0.1:8000:8000 \
+  --env-file .env \
+  -e POSTGRES_HOST=praktikum-postgres \
+  -e POSTGRES_PORT=5432 \
+  -e REDIS_URL=redis://praktikum-redis:6379/0 \
+  praktikum-shortener:lab04
+```
+
+Provjera:
+
+```bash
+docker ps
+docker inspect --format '{{.State.Health.Status}}' praktikum-lab04-api
+docker logs praktikum-lab04-api
+curl -s http://127.0.0.1:8000/health
+```
+
+`healthy` i HTTP 200 znače da API vidi i PostgreSQL i Redis. Zaustavljanje samo API kontejnera:
+
+```bash
+docker stop praktikum-lab04-api
+docker rm praktikum-lab04-api
+```
