@@ -1,0 +1,6 @@
+---
+- import_playbook: 01-paketi.yml
+- import_playbook: 02-korisnik-i-datoteke.yml
+- import_playbook: 03-nginx.yml
+- import_playbook: 04-postgresql.yml
+- import_playbook: 05-facts-petlje-uvjeti.yml

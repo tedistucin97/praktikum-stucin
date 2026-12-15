@@ -1,0 +1,27 @@
+services:
+  web1:
+    build: ./servers
+    hostname: web1
+    ports:
+      - "127.0.0.1:2221:22"
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./.ssh/id_ed25519.pub:/home/student/.ssh/authorized_keys:ro
+
+  web2:
+    build: ./servers
+    hostname: web2
+    ports:
+      - "127.0.0.1:2222:22"
+      - "127.0.0.1:8082:80"
+    volumes:
+      - ./.ssh/id_ed25519.pub:/home/student/.ssh/authorized_keys:ro
+
+  db1:
+    build: ./servers
+    hostname: db1
+    ports:
+      - "127.0.0.1:2223:22"
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./.ssh/id_ed25519.pub:/home/student/.ssh/authorized_keys:ro

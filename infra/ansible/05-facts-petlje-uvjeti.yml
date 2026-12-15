@@ -1,0 +1,45 @@
+---
+- name: Provjera konfiguracije servera
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Prikazi informacije o serveru
+      ansible.builtin.debug:
+        msg:
+          - "Server: {{ inventory_hostname }}"
+          - "OS: {{ ansible_facts['distribution'] }}"
+          - "Verzija: {{ ansible_facts['distribution_version'] }}"
+          - "Grupe: {{ group_names }}"
+
+    - name: Provjeri direktorije aplikacije
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - /opt/praktikum
+        - /opt/praktikum/config
+        - /opt/praktikum/logs
+      register: directories
+
+    - name: Potvrdi da direktoriji postoje
+      ansible.builtin.assert:
+        that:
+          - item.stat.exists
+          - item.stat.isdir
+      loop: "{{ directories.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Provjeri web server
+      ansible.builtin.uri:
+        url: http://localhost/health
+        status_code: 200
+      when: "'web' in group_names"
+
+    - name: Provjeri bazu podataka
+      community.postgresql.postgresql_ping:
+        db: kafic
+      become_user: postgres
+      register: db_status
+      failed_when: not db_status.is_available
+      when: "'db' in group_names"

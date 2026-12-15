@@ -1,0 +1,43 @@
+---
+- name: Konfiguracija PostgreSQL servera
+  hosts: db
+  become: true
+
+  vars:
+    db_name: kafic
+    db_user: kafic_app
+
+  tasks:
+    - name: Instaliraj PostgreSQL i Python driver
+      ansible.builtin.apt:
+        name:
+          - postgresql
+          - postgresql-contrib
+          - python3-psycopg2
+          - acl
+        state: present
+
+    - name: Pokreni PostgreSQL
+      ansible.builtin.service:
+        name: postgresql
+        state: started
+
+    - name: Kreiraj korisnika baze
+      community.postgresql.postgresql_user:
+        name: "{{ db_user }}"
+        state: present
+      become_user: postgres
+
+    - name: Kreiraj bazu podataka
+      community.postgresql.postgresql_db:
+        name: "{{ db_name }}"
+        owner: "{{ db_user }}"
+        state: present
+      become_user: postgres
+
+    - name: Provjeri dostupnost PostgreSQL-a
+      community.postgresql.postgresql_ping:
+        db: "{{ db_name }}"
+      become_user: postgres
+      register: db_status
+      failed_when: not db_status.is_available

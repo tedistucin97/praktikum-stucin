@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ naslov }}</title>
+</head>
+<body>
+    <h1>{{ naslov }}</h1>
+    <p>Server: {{ inventory_hostname }}</p>
+    <p>OS: {{ ansible_facts['distribution'] }}</p>
+    <p>Projekt: {{ projekt }}</p>
+    <p>Konfigurirano pomocu Ansiblea.</p>
+</body>
+</html>

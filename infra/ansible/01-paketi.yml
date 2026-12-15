@@ -1,0 +1,19 @@
+---
+- name: Instalacija osnovnih paketa
+  hosts: all
+  become: true
+
+  vars:
+    osnovni_paketi:
+      - curl
+      - vim
+      - htop
+      - unzip
+
+  tasks:
+    - name: Instaliraj osnovne pakete
+      ansible.builtin.apt:
+        name: "{{ osnovni_paketi }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
