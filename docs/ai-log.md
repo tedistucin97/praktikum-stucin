@@ -21,6 +21,15 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 ## Zapisi
 
 <!-- Tvoji zapisi ispod ove linije. -->
+### 2026-12-15 · lab-07 · Continuous Delivery i GHCR
+
+- **Alat:** ChatGPT
+- **Za što:** pomoć pri nadogradnji CI pipelinea s publish jobom, konfiguraciji GHCR-a, verzioniranju Docker imagea i staging okruženju
+- **Što je predložio:** publish job s `needs: build`, objavu samo na push u main, autentikaciju pomoću `GITHUB_TOKEN`, tagove s punim SHA-om i latest, multi-platform build te `compose.staging.yaml` za pokretanje imagea iz GHCR-a
+- **Što sam provjerio / ispravio:** lokalno sam provjerio Compose konfiguracije, lint, testove (12 passed, 2 skipped) i izgradio testni image koji ispravno vraća verziju `lab07-test`. Objava na GHCR i završni staging test slijede nakon mergea u main
+- **Što sam naučio:** naučio sam razliku između CI i CD pipelinea, kako se Docker image objavljuje u registry, kako se verzionira pomoću SHA-a commita i kako Compose override omogućava pokretanje aplikacije iz gotovog imagea umjesto lokalnog buildanja
+
+
 ### 2026-12-15 · lab-06 · Continuous Integration
 
 - **Alat:** ChatGPT
