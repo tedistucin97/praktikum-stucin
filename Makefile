@@ -28,3 +28,11 @@ cluster-up:      ## Podigni lokalni kind cluster
 
 cluster-down:    ## Obriši lokalni kind cluster
 	kind delete cluster --name $(CLUSTER)
+
+.PHONY: server-up server-down
+
+server-up:       ## Pokreni Ansible vjezbovne servere
+	docker compose -p praktikum-ansible -f infra/ansible/compose.yaml up -d --build
+
+server-down:     ## Zaustavi Ansible vjezbovne servere
+	docker compose -p praktikum-ansible -f infra/ansible/compose.yaml down

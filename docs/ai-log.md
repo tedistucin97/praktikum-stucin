@@ -21,6 +21,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 ## Zapisi
 
 <!-- Tvoji zapisi ispod ove linije. -->
+### 2026-12-15 · lab-08 · Ansible
+
+- **Alat:** ChatGPT
+- **Za što:** Pomoc pri izradi Ansible vjezbovnog okruzenja, inventoryja, playbookova, Jinja2 templatea i handlera.
+- **Što je predložio:** Tri Ubuntu Docker kontejnera, SSH autentikaciju, pet playbookova i site.yml za automatiziranu konfiguraciju servera.
+- **Što sam provjerio / ispravio:** Provjerio sam SSH komunikaciju, sintaksu playbookova, Nginx health endpointe i dostupnost PostgreSQL-a. Rijesio sam konflikt Ansiblea 2.10.8 s novijom verzijom Jinja2 pomocu PYTHONNOUSERSITE=1. Ponovno sam kreirao servere i dva puta pokrenuo site.yml. Prvo pokretanje rezultiralo je s ukupno 26 promjena, a drugo s changed=0 na svim serverima. Oba pokretanja zavrsila su bez gresaka.
+- **Što sam naučio:** Razliku izmedu imperativnih naredbi i deklarativne konfiguracije, idempotentnost, inventory grupe, Ansible module, varijable, handlere, templateove, facts, petlje i uvjete.
+
 ### 2026-12-15 · lab-07 · Continuous Delivery i GHCR
 
 - **Alat:** ChatGPT

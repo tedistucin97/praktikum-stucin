@@ -1,0 +1,48 @@
+---
+- name: Konfiguracija web servera
+  hosts: web
+  become: true
+
+  vars:
+    naslov: "Praktikum - Ansible"
+    projekt: "Narudzbe za kafic"
+
+  tasks:
+    - name: Instaliraj Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Pokreni Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+
+    - name: Postavi pocetnu stranicu
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Ponovno ucitaj Nginx
+
+    - name: Kreiraj health endpoint
+      ansible.builtin.copy:
+        content: "ok {{ inventory_hostname }}\n"
+        dest: /var/www/html/health
+        mode: "0644"
+
+    - name: Izvrsi handlere
+      ansible.builtin.meta: flush_handlers
+
+    - name: Provjeri dostupnost web servera
+      ansible.builtin.uri:
+        url: http://localhost/health
+        status_code: 200
+
+  handlers:
+    - name: Ponovno ucitaj Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
