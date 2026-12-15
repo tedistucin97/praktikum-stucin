@@ -30,6 +30,16 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što sam naučio:** naučio sam kako GitHub Actions izvršava jobove, kako cache ubrzava CI, kako `needs` određuje redoslijed izvršavanja i kako required checks sprječavaju merge neispravnog koda
 
 
+### 2026-12-15 · lab-05 · Docker Compose
+
+- **Alat:** ChatGPT
+- **Za što:** pomoć pri konfiguraciji Docker Compose stacka za FastAPI, PostgreSQL i Redis te nadogradnji postojeće healthcheck skripte
+- **Što je predložio:** `compose.yaml` s tri servisa, internom Docker mrežom, healthcheckovima, `depends_on` s uvjetom `service_healthy`, named volumeom `pgdata` i učitavanjem konfiguracije iz `.env` datoteke
+- **Što sam provjerio / ispravio:** sva tri servisa uspješno sam pokrenuo naredbom `docker compose up -d --build --wait`. Testirao sam HTTP 200 i 503, izlazne kodove healthcheck skripte 0 i 1 te trajnost podataka nakon `docker compose down` i ponovnog pokretanja. Provjerio sam da je `.env` ignoriran u Gitu
+- **Što sam naučio:** naučio sam kako Docker Compose upravlja servisima, internom mrežom, ovisnostima među servisima i trajnom pohranom podataka te koja je razlika između `docker compose down` i `docker compose down -v`
+
+
+
 ### 2026-11-17 · lab-04 · Dockerfile
 
 - **Alat:** ChatGPT
