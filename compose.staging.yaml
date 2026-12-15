@@ -1,0 +1,6 @@
+services:
+  api:
+    build: !reset null
+    image: ghcr.io/tedistucin97/praktikum-stucin:${API_TAG:-latest}
+    pull_policy: always
+
