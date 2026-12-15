@@ -40,7 +40,7 @@ def test_health_redis_unavailable(client, monkeypatch):
 def test_root_has_version(client):
     response = client.get("/")
 
-    assert response.status_code == 201
+    assert response.status_code == 200
     body = response.json()
     assert body["name"] == "praktikum-url-shortener"
     assert "version" in body
