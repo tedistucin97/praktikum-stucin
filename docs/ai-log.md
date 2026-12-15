@@ -21,6 +21,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 ## Zapisi
 
 <!-- Tvoji zapisi ispod ove linije. -->
+### 2026-12-15 · lab-06 · Continuous Integration
+
+- **Alat:** ChatGPT
+- **Za što:** pomoć pri nadogradnji GitHub Actions workflowa, konfiguraciji cachea, zaštiti glavne grane i testiranju neuspješnog CI pipelinea
+- **Što je predložio:** dodavanje build joba s `needs: test`, pip i Docker cachea, `push: false`, concurrency konfiguracije te postavljanje required checks za test i build
+- **Što sam provjerio / ispravio:** lokalno sam pokrenuo `make test` (12 uspješnih i 2 preskočena testa) i `make lint`. Oba CI joba uspješno su prošla na GitHubu. Zbog ograničenja privatnog repozitorija promijenio sam vidljivost na Public i aktivirao branch protection. Namjerno sam promijenio očekivani HTTP status s 200 na 201, čime je test pao, build bio preskočen, a merge blokiran. Nakon toga vratio sam ispravan test pomoću `git revert` i ponovno uspješno pokrenuo lokalne testove
+- **Što sam naučio:** naučio sam kako GitHub Actions izvršava jobove, kako cache ubrzava CI, kako `needs` određuje redoslijed izvršavanja i kako required checks sprječavaju merge neispravnog koda
+
 
 ### 2026-11-17 · lab-04 · Dockerfile
 
